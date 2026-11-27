@@ -1,0 +1,103 @@
+{
+  "version": 2,
+  "skills": {
+    "animate": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/animate/SKILL.md",
+      "computedHash": "c622e29fa956aea703dc4e2b8726d9a017d438beb284a60bc3fdb2540c602102"
+    },
+    "create-auth": {
+      "source": "better-auth/skills",
+      "commit": "20c9e88a5c007461a703f1c213572b073196113e",
+      "sourceType": "github",
+      "skillPath": "better-auth/create-auth/SKILL.md",
+      "computedHash": "6f68253a5ab812aa8c9b70c57609aca763093a594e3b07163142e0fa7d64904a"
+    },
+    "expo-native-ui": {
+      "source": "expo/skills",
+      "commit": "c5e536273b6b4a7a3ad5dd9d74b6098c15138b21",
+      "sourceType": "github",
+      "skillPath": "plugins/expo/skills/expo-native-ui/SKILL.md",
+      "computedHash": "6f2514b968534810bbabec5003d7ff9caa8553385e19fe6d6a7685ab5882e744"
+    },
+    "mastering-typescript": {
+      "source": "SpillwaveSolutions/mastering-typescript-skill",
+      "commit": "2f74a00f731f2ea4d48f45d852067a7be8efd0d1",
+      "sourceType": "github",
+      "skillPath": "mastering-typescript/SKILL.md",
+      "computedHash": "939e526724fece5bcef7654e7b967e01fc10e982aafedd7813e4027372f5c330"
+    },
+    "nestjs-architecture-principles": {
+      "source": "amirtaherkhani/nestjs-skills",
+      "commit": "82723748fa3cfdaa16f8a6a4130fcd8dfe42517f",
+      "sourceType": "github",
+      "skillPath": "skills/nestjs-architecture-principles/SKILL.md",
+      "computedHash": "0d1ac031e348fad4c971f3f63b2845b46694f7d69bf3cf9f14dc5937cfcfd2c7"
+    },
+    "nestjs-code-audit": {
+      "source": "amirtaherkhani/nestjs-skills",
+      "commit": "82723748fa3cfdaa16f8a6a4130fcd8dfe42517f",
+      "sourceType": "github",
+      "skillPath": "skills/nestjs-code-audit/SKILL.md",
+      "computedHash": "ef1f3885fccc94b0edd3e3f562ebb55f34ddfe233981071f295482707f7bd405"
+    },
+    "nestjs-feature-audit": {
+      "source": "amirtaherkhani/nestjs-skills",
+      "commit": "82723748fa3cfdaa16f8a6a4130fcd8dfe42517f",
+      "sourceType": "github",
+      "skillPath": "skills/nestjs-feature-audit/SKILL.md",
+      "computedHash": "ffe46b618950779dee83a6e5b04343da3a3d4169b22a32b3258d0741ebc2b27c"
+    },
+    "nestjs-features-performance": {
+      "source": "amirtaherkhani/nestjs-skills",
+      "commit": "82723748fa3cfdaa16f8a6a4130fcd8dfe42517f",
+      "sourceType": "github",
+      "skillPath": "skills/nestjs-features-performance/SKILL.md",
+      "computedHash": "2bec3e9e95f0578d0f7d88ed7eea4769ac3147bc81c9bdfd271f9dfe7f06a3f8"
+    },
+    "nestjs-git-commit-pr-message": {
+      "source": "amirtaherkhani/nestjs-skills",
+      "commit": "82723748fa3cfdaa16f8a6a4130fcd8dfe42517f",
+      "sourceType": "github",
+      "skillPath": "skills/nestjs-git-commit-pr-message/SKILL.md",
+      "computedHash": "0a396169f41738fe1bfe60953d1b22eb4d13016fbcca8d5cbd474568174ef54f"
+    },
+    "nestjs-oop-design-patterns": {
+      "source": "amirtaherkhani/nestjs-skills",
+      "commit": "82723748fa3cfdaa16f8a6a4130fcd8dfe42517f",
+      "sourceType": "github",
+      "skillPath": "skills/nestjs-oop-design-patterns/SKILL.md",
+      "computedHash": "3e23a959cab437499330428f1a80765c6ab01c15270282237866c81c0d4dfb9f"
+    },
+    "nestjs-professional-software-engineering": {
+      "source": "amirtaherkhani/nestjs-skills",
+      "commit": "82723748fa3cfdaa16f8a6a4130fcd8dfe42517f",
+      "sourceType": "github",
+      "skillPath": "skills/nestjs-professional-software-engineering/SKILL.md",
+      "computedHash": "a50f74ec8196ce702384821e4b1611edece91b796da0290007e91e9837b12bd7"
+    },
+    "postgres": {
+      "source": "sanjay3290/ai-skills",
+      "commit": "c84255839a1bfaa06d681aa528f9b50d70002afb",
+      "sourceType": "github",
+      "skillPath": "skills/postgres/SKILL.md",
+      "computedHash": "e0e89be940f79f6a4dc1b79bcf9f85807b054c4a4a276e5b6bb38f4d471653ee"
+    },
+    "typescript": {
+      "source": "pproenca/dot-skills",
+      "commit": "cf93c57cac89d6fc3e4194686000411567f5caf3",
+      "sourceType": "github",
+      "skillPath": "skills/.curated/typescript/SKILL.md",
+      "computedHash": "7782639977ee14f35ec63904045edf0aeaeddb65593deab8dac5da19024dfb48"
+    },
+    "vercel-react-native-skills": {
+      "source": "vercel-labs/agent-skills",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "sourceType": "github",
+      "skillPath": "skills/react-native-skills/SKILL.md",
+      "computedHash": "4c160f1f4e623b989cadb71f42a0813be574d172acf5e32a6411c87f3e28c05a"
+    }
+  }
+}

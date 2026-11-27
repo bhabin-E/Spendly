@@ -1,0 +1,26 @@
+{
+  "name": "pocketwise",
+  "private": true,
+  "packageManager": "npm@11.6.2",
+  "workspaces": [
+    "apps/api",
+    "apps/mobile"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev:api": "npm run --workspace=pocketwise-api start:dev",
+    "build:api": "npm run --workspace=pocketwise-api build",
+    "test:api": "npm run --workspace=pocketwise-api test",
+    "test:e2e:api": "npm run --workspace=pocketwise-api test:e2e",
+    "typecheck:api": "npm run --workspace=pocketwise-api typecheck",
+    "dev:mobile": "npm run --workspace=pocketwise-mobile start",
+    "typecheck:mobile": "npm run --workspace=pocketwise-mobile typecheck",
+    "test:mobile": "npm run --workspace=pocketwise-mobile test"
+  },
+  "overrides": {
+    "effect": "3.22.1",
+    "minimatch": "11.0.1"
+  }
+}

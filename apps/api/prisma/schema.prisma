@@ -1,0 +1,367 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  DISABLED
+}
+
+enum AuthProvider {
+  LOCAL
+  GOOGLE
+}
+
+enum TokenType {
+  EMAIL_VERIFY
+  PASSWORD_RESET
+}
+
+enum AccountType {
+  BANK
+  CASH
+  WALLET
+  CREDIT_CARD
+}
+
+enum SmsScanMode {
+  SINCE_LAST_SCAN
+  ROLLING_WINDOW
+}
+
+enum TxnType {
+  DEBIT
+  CREDIT
+}
+
+enum TxnSource {
+  MANUAL
+  SMS
+  IMPORT
+  RECURRING
+}
+
+enum PaymentMode {
+  UPI
+  DEBIT_CARD
+  CREDIT_CARD
+  ATM
+  NEFT
+  IMPS
+  RTGS
+  CASH
+  SALARY
+  INTEREST
+  REFUND
+  BANK_CHARGE
+  OTHER
+}
+
+enum CategoryKind {
+  EXPENSE
+  INCOME
+}
+
+enum BudgetPeriod {
+  WEEKLY
+  MONTHLY
+  YEARLY
+}
+
+enum SmsEventStatus {
+  ADDED
+  SKIPPED
+  IGNORED
+}
+
+enum ImportStatus {
+  PENDING
+  PROCESSING
+  DONE
+  FAILED
+}
+
+enum TemplateKind {
+  TRANSACTION
+  IGNORE
+}
+
+model User {
+  id            String     @id @default(uuid())
+  email         String     @unique
+  emailVerified Boolean    @default(false)
+  name          String?
+  avatarUrl     String?
+  passwordHash  String?
+  role          Role       @default(USER)
+  status        UserStatus @default(ACTIVE)
+  baseCurrency  String     @default("INR")
+  timezone      String     @default("Asia/Kolkata")
+  monthStartDay Int        @default(1)
+  failedLogins  Int        @default(0)
+  lockedUntil   DateTime?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  identities   AuthIdentity[]
+  sessions     Session[]
+  tokens       OneTimeToken[]
+  accounts     Account[]
+  categories   Category[]
+  transactions Transaction[]
+  budgets      Budget[]
+  rules        MerchantRule[]
+  smsEvents    SmsEvent[]
+  imports      ImportJob[]
+  devices      DeviceToken[]
+  auditLogs    AuditLog[]
+
+  @@index([status])
+}
+
+model AuthIdentity {
+  id             String       @id @default(uuid())
+  userId         String
+  provider       AuthProvider
+  providerUserId String
+  createdAt      DateTime     @default(now())
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerUserId])
+  @@index([userId])
+}
+
+model Session {
+  id            String         @id @default(uuid())
+  userId        String
+  familyId      String
+  deviceName    String?
+  userAgent     String?
+  ip            String?
+  lastUsedAt    DateTime       @default(now())
+  expiresAt     DateTime
+  revokedAt     DateTime?
+  createdAt     DateTime       @default(now())
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  refreshTokens RefreshToken[]
+
+  @@index([userId, revokedAt])
+  @@index([familyId])
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid())
+  sessionId String
+  familyId  String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+  session   Session   @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([familyId, usedAt])
+  @@index([sessionId, expiresAt])
+}
+
+model OneTimeToken {
+  id        String    @id @default(uuid())
+  userId    String
+  type      TokenType
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, type, usedAt])
+}
+
+model Bank {
+  id             String           @id @default(uuid())
+  code           String           @unique
+  name           String
+  senderPatterns String[]
+  isActive       Boolean          @default(true)
+  templates      ParserTemplate[]
+  accounts       Account[]
+}
+
+model ParserTemplate {
+  id        String       @id @default(uuid())
+  bankId    String?
+  kind      TemplateKind
+  pattern   String
+  fieldMap  Json
+  version   Int
+  isActive  Boolean      @default(true)
+  createdAt DateTime     @default(now())
+  bank      Bank?        @relation(fields: [bankId], references: [id], onDelete: Cascade)
+
+  @@index([version, isActive])
+}
+
+model Account {
+  id                 String        @id @default(uuid())
+  userId             String
+  bankId             String?
+  name               String
+  type               AccountType
+  last4              String?
+  currency           String        @default("INR")
+  openingBalance     Decimal       @default(0) @db.Decimal(14, 2)
+  isArchived         Boolean       @default(false)
+  smsScanningEnabled Boolean       @default(false)
+  smsScanMode        SmsScanMode   @default(SINCE_LAST_SCAN)
+  smsHistoryMinutes  Int           @default(60)
+  smsLastScannedAt   DateTime?
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+  deletedAt          DateTime?
+  user               User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bank               Bank?         @relation(fields: [bankId], references: [id], onDelete: SetNull)
+  transactions       Transaction[]
+
+  @@unique([id, userId])
+  @@index([userId, deletedAt, isArchived])
+}
+
+model Category {
+  id           String         @id @default(uuid())
+  userId       String?
+  name         String
+  kind         CategoryKind
+  icon         String?
+  color        String?
+  isSystem     Boolean        @default(false)
+  createdAt    DateTime       @default(now())
+  user         User?          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transactions Transaction[]
+  budgets      Budget[]
+  rules        MerchantRule[]
+
+  @@unique([userId, name, kind])
+  @@index([userId, kind])
+}
+
+model Transaction {
+  id              String       @id @default(uuid())
+  userId          String
+  accountId       String
+  categoryId      String?
+  clientId        String
+  type            TxnType
+  amount          Decimal      @db.Decimal(14, 2)
+  occurredAt      DateTime
+  description     String?
+  merchant        String?
+  paymentMode     PaymentMode?
+  balanceAfter    Decimal?     @db.Decimal(14, 2)
+  notes           String?
+  source          TxnSource    @default(MANUAL)
+  providerRef     String?
+  fingerprint     String?
+  isTransfer      Boolean      @default(false)
+  transferGroupId String?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+  deletedAt       DateTime?
+  user            User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  account         Account      @relation(fields: [accountId, userId], references: [id, userId], onDelete: Cascade)
+  category        Category?    @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  @@unique([userId, clientId])
+  @@unique([userId, fingerprint])
+  @@unique([accountId, providerRef])
+  @@index([userId, deletedAt, occurredAt, id])
+  @@index([accountId, occurredAt])
+  @@index([categoryId])
+}
+
+model Budget {
+  id         String       @id @default(uuid())
+  userId     String
+  categoryId String?
+  period     BudgetPeriod
+  amount     Decimal      @db.Decimal(14, 2)
+  startDate  DateTime
+  alertAt    Int[]        @default([50, 80, 100])
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @updatedAt
+  user       User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category   Category?    @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@index([userId, period, startDate])
+}
+
+model MerchantRule {
+  id         String   @id @default(uuid())
+  userId     String
+  pattern    String
+  categoryId String
+  priority   Int      @default(0)
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@index([userId, priority])
+}
+
+model SmsEvent {
+  id        String         @id @default(uuid())
+  userId    String
+  smsHash   String
+  status    SmsEventStatus
+  createdAt DateTime       @default(now())
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, smsHash])
+}
+
+model ImportJob {
+  id         String       @id @default(uuid())
+  userId     String
+  fileName   String
+  status     ImportStatus @default(PENDING)
+  total      Int          @default(0)
+  imported   Int          @default(0)
+  duplicates Int          @default(0)
+  errors     Json?
+  createdAt  DateTime     @default(now())
+  user       User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model DeviceToken {
+  id        String   @id @default(uuid())
+  userId    String
+  token     String   @unique
+  platform  String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  userId    String?
+  action    String
+  ip        String?
+  meta      Json?
+  createdAt DateTime @default(now())
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+}
